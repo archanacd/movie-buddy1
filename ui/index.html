@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Buddy — Vibe-Based Movie &amp; Series Finder for India</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-slate': '#0B0F19',
+        'electric-indigo': '#6366F1',
+        'warm-amber': '#F59E0B',
+        'surface': '#0B0F19',
+        'surface-container-low': '#121624',
+        'surface-container': '#171B26',
+        'surface-container-high': '#222736',
+        'surface-container-highest': '#2C303B',
+        'on-surface': '#EEF0FF',
+        'on-surface-variant': '#A8ABB9',
+        'outline': '#5A5E6A',
+        'outline-variant': '#2C303B',
+        'primary': '#494BD6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2F2EBE',
+        'on-primary-container': '#E1E0FF',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#472A00',
+        'on-secondary-container': '#FFDDB8',
+        'tertiary': '#8083FF',
+        'on-tertiary': '#07006C',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .film-grain {
+      background-image: radial-gradient(rgba(238, 240, 255, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(11, 15, 25, 0) 75%),
+        radial-gradient(35% 30% at 82% 10%, rgba(245, 158, 11, 0.09) 0%, rgba(11, 15, 25, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-obsidian-slate text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col film-grain hero-glow" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Compact Header & Welcome Hero -->
+    <header class="w-full max-w-5xl mx-auto px-page-margin pt-gutter-xl pb-gutter-lg">
+      <div class="flex flex-col items-center text-center gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant">
+          <span class="material-symbols-outlined text-[20px] text-warm-amber" aria-hidden="true">theaters</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Movie Buddy</span>
+          <span class="material-symbols-outlined text-[16px] text-tertiary" aria-hidden="true">auto_awesome</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance max-w-3xl" data-design-text-token="display-lg">
+          Find your next watch by mood, not endless scrolling.
+        </h1>
+
+        <p class="text-body-lg text-on-surface-variant text-pretty max-w-2xl" data-design-text-token="body-lg">
+          Tell me your vibe, language, time, or platform — I&#39;ll pick up to 5 grounded movies &amp; series and show where to legally watch them in India.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin pb-section flex flex-col gap-gutter-xl">
+
+      <!-- Interactive Search / Chat Box & 4 Example Prompt Chips -->
+      <section aria-label="Search by vibe" class="flex flex-col items-center gap-gutter-md">
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="vibe-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full max-w-3xl flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm p-2 rounded-xl sm:rounded-full bg-surface-container/90 backdrop-blur-md border border-outline-variant focus-within:border-electric-indigo shadow-[0_0_32px_rgba(99,102,241,0.14)] transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center flex-1 gap-gutter-sm pl-gutter-md pr-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-warm-amber shrink-0" aria-hidden="true">search</span>
+            <input id="vibe-search-input" type="search" aria-label="Describe your movie or series vibe" placeholder="e.g. Something light about friendship, Kannada or Hindi, under 2 hours, free to watch..." class="w-full bg-transparent border-0 text-on-surface placeholder-on-surface-variant text-body-md focus:ring-0 py-2">
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button id="find-picks-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_20px_rgba(99,102,241,0.45)] hover:bg-electric-indigo transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-indigo shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span id="find-picks-label" data-design-text-token="label-lg">Find Picks</span>
+          </button>
+        </form>
+
+        <!-- 4 Clickable Example Prompt Chips -->
+        <div id="example-chips" class="w-full max-w-3xl flex flex-wrap items-center justify-center gap-gutter-sm" role="group" aria-label="Example prompts">
+          <button data-component-id="chip-action-active" data-component-type="chip" data-component-variant="action" data-prompt="Something light about friendship, Kannada or Hindi, under 2 hours, free to watch" type="button" class="prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary-container border border-electric-indigo text-on-primary-container transition-colors duration-state-change ease-state-change text-left">
+            <span class="text-body-sm" data-design-text-token="body-sm">Something light about friendship, Kannada or Hindi, under 2 hours, free to watch</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-prompt="Suspenseful family thriller to watch together, no gore" type="button" class="prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-electric-indigo hover:bg-surface-container-high transition-colors duration-state-change ease-state-change text-left">
+            <span class="text-body-sm" data-design-text-token="body-sm">Suspenseful family thriller to watch together, no gore</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-prompt="More like Project Hail Mary" type="button" class="prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-electric-indigo hover:bg-surface-container-high transition-colors duration-state-change ease-state-change text-left">
+            <span class="text-body-sm" data-design-text-token="body-sm">More like Project Hail Mary</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-prompt="90s Bollywood romance on Netflix or Prime Video" type="button" class="prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-electric-indigo hover:bg-surface-container-high transition-colors duration-state-change ease-state-change text-left">
+            <span class="text-body-sm" data-design-text-token="body-sm">90s Bollywood romance on Netflix or Prime Video</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sample Q&A / Results Section -->
+      <section id="results-section" aria-live="polite" class="flex flex-col gap-gutter-lg">
+        <!-- User Question Bubble + Movie Buddy Summary Line -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex justify-end">
+            <div class="max-w-2xl rounded-xl rounded-tr-sm bg-primary-container/90 border border-electric-indigo/60 px-gutter-lg py-gutter-md text-on-primary-container">
+              <p id="user-question-text" class="text-body-md font-medium" data-design-text-token="body-md">
+                Something light about friendship, Kannada or Hindi, under 2 hours, free to watch
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant text-warm-amber shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+            </span>
+            <p id="buddy-summary-text" class="text-body-md text-on-surface" data-design-text-token="body-md">
+              Click any example prompt above or type your own vibe to search the 3,000-title India catalog.
+            </p>
+          </div>
+        </div>
+
+        <!-- Responsive Grid of Movie / Series Cards (up to 5) -->
+        <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-5xl mx-auto px-page-margin py-gutter-lg border-t border-outline-variant/60 text-center">
+      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById("vibe-search-form");
+      var input = document.getElementById("vibe-search-input");
+      var submitBtn = document.getElementById("find-picks-btn");
+      var submitLabel = document.getElementById("find-picks-label");
+      var chips = document.querySelectorAll(".prompt-chip");
+      var questionEl = document.getElementById("user-question-text");
+      var summaryEl = document.getElementById("buddy-summary-text");
+      var gridEl = document.getElementById("cards-grid");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function accessToneClass(accessType) {
+        var lower = (accessType || "").toLowerCase();
+        if (lower === "free") return "text-success";
+        if (lower.indexOf("free") !== -1) return "text-warm-amber";
+        if (lower === "subscription") return "text-tertiary";
+        return "text-on-surface-variant";
+      }
+
+      function setActiveChip(promptText) {
+        chips.forEach(function (chip) {
+          var isMatch = chip.getAttribute("data-prompt") === promptText;
+          if (isMatch) {
+            chip.className = "prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary-container border border-electric-indigo text-on-primary-container transition-colors duration-state-change ease-state-change text-left";
+          } else {
+            chip.className = "prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-electric-indigo hover:bg-surface-container-high transition-colors duration-state-change ease-state-change text-left";
+          }
+        });
+      }
+
+      function renderCards(picks) {
+        if (!picks || picks.length === 0) {
+          gridEl.innerHTML = "";
+          return;
+        }
+
+        var html = "";
+        for (var i = 0; i < picks.length; i++) {
+          var item = picks[i];
+          var isOddLast = picks.length % 2 === 1 && i === picks.length - 1;
+          var badgeClasses = item.type === "Series"
+            ? "bg-secondary-container text-on-secondary-container"
+            : "bg-primary-container text-on-primary-container";
+
+          var lengthStr = item.type === "Series" && item.seasons > 0
+            ? item.seasons + " Seasons"
+            : (item.runtime_min > 0 ? item.runtime_min + " min" : "Unknown length");
+          var ratingStr = item.rating > 0 ? item.rating + "/10" : "Not rated";
+
+          var watchList = item.where_to_watch || [];
+          var asOf = watchList.length > 0 ? (watchList[0].as_of || "2026-11-21") : "2026-11-21";
+          var platformsHtml = "";
+          for (var j = 0; j < watchList.length; j++) {
+            var w = watchList[j];
+            platformsHtml +=
+              '<span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface text-label-md" data-design-text-token="label-md">' +
+                escapeHtml(w.platform_group) + ' · <span class="' + accessToneClass(w.access_type) + '">' + escapeHtml(w.access_type) + '</span>' +
+              '</span>';
+          }
+
+          html +=
+            '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-surface-container/85 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-electric-indigo transition-colors duration-state-change ease-state-change' + (isOddLast ? ' md:col-span-2' : '') + '">' +
+              '<div class="flex flex-col gap-gutter-sm">' +
+                '<header class="flex flex-col gap-gutter-xs">' +
+                  '<div class="flex items-start justify-between gap-gutter-sm">' +
+                    '<h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">' + escapeHtml(item.title) + '</h2>' +
+                    '<span class="shrink-0 px-gutter-sm py-0.5 rounded-full ' + badgeClasses + ' font-label text-label-md" data-design-text-token="label-md">' + escapeHtml(item.type) + '</span>' +
+                  '</div>' +
+                  '<p class="text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">' +
+                    escapeHtml(item.release_year || "") + ' · ' + escapeHtml(item.language) + ' · ' + escapeHtml(lengthStr) + ' · <span class="text-warm-amber font-semibold">★ ' + escapeHtml(ratingStr) + '</span>' +
+                  '</p>' +
+                '</header>' +
+                '<p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">' +
+                  escapeHtml(item.genres || "") + (item.mood ? " · " + escapeHtml(item.mood) : "") +
+                '</p>' +
+              '</div>' +
+              '<footer class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">' +
+                '<div class="flex flex-wrap items-center justify-between gap-gutter-sm">' +
+                  '<div class="flex flex-wrap items-center gap-gutter-xs">' + platformsHtml + '</div>' +
+                  '<span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Checked: ' + escapeHtml(asOf) + '</span>' +
+                '</div>' +
+                '<div class="flex justify-end">' +
+                  (item.tmdb_url
+                    ? '<a href="' + escapeHtml(item.tmdb_url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-electric-indigo hover:text-tertiary transition-colors duration-state-change ease-state-change text-label-md" data-design-text-token="label-md">View on TMDB ↗</a>'
+                    : '') +
+                '</div>' +
+              '</footer>' +
+            '</article>';
+        }
+        gridEl.innerHTML = html;
+      }
+
+      async function askMovieBuddy(promptText) {
+        questionEl.textContent = promptText;
+        summaryEl.textContent = "Searching the 3,000-title India catalog...";
+        gridEl.innerHTML = "";
+        submitBtn.disabled = true;
+        submitLabel.textContent = "Searching...";
+
+        try {
+          var res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query: promptText })
+          });
+          var data = await res.json();
+          summaryEl.textContent = data.answer || "No response received.";
+          renderCards(data.picks || []);
+        } catch (err) {
+          summaryEl.textContent = "Error contacting Movie Buddy server. Please try again.";
+          gridEl.innerHTML = "";
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = "Find Picks";
+        }
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var promptText = chip.getAttribute("data-prompt");
+          input.value = promptText;
+          setActiveChip(promptText);
+          askMovieBuddy(promptText);
+        });
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var query = (input.value || "").trim();
+        if (!query) return;
+        setActiveChip(query);
+        askMovieBuddy(query);
+      });
+    })();
+  </script>
+</body></html>
